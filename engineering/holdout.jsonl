@@ -1,0 +1,12 @@
+{"jd_id":"H1","description":"Our cloud team uses Kubernetes. For this position, SQL and Git are required.","required":["SQL","Git"],"optional":[],"seed":"Kubernetes;Git"}
+{"jd_id":"H2","description":"You will build reusable screens in React.js and TypeScript. CSS knowledge would be a plus.","required":["React","TypeScript"],"optional":["CSS"],"seed":"JS;React;CSS"}
+{"jd_id":"H3","description":"Strong command of written English is essential. You'll provide customer support with Zendesk.","required":["Written English","Customer Support","Zendesk"],"optional":[],"seed":"Written English;Excel;Communication"}
+{"jd_id":"H4","description":"We are looking for hands-on expertise in Docker and Java. No AWS knowledge needed.","required":["Docker","Java"],"optional":[],"seed":"Docker;AWS"}
+{"jd_id":"H5","description":"Canva and Copywriting are must-haves. Preferred skills: Email Marketing and SEO.","required":["Canva","Copywriting"],"optional":["Email Marketing","SEO"],"seed":"Canva;Email Marketing;SEO;Google Analytics"}
+{"jd_id":"H6","description":"Responsibilities:\n- Data Cleaning\n- Statistics\nQualifications:\n- Microsoft Excel\nNice to have:\n- Tableau","required":["Data Cleaning","Statistics","Microsoft Excel"],"optional":["Tableau"],"seed":"Statistics;Excel;SQL"}
+{"jd_id":"H7","description":"You must know Python or Java. Required: Git and REST APIs.","required":["Git","REST APIs"],"optional":["Python","Java"],"seed":"Git;Python;API"}
+{"jd_id":"H8","description":"Must have: Research and Content Writing. Bonus if you have used WordPress.","required":["Research","Content Writing"],"optional":["WordPress"],"seed":"Research;WP;Leadership"}
+{"jd_id":"H9","description":"Strong knowledge of PostgreSQL needed. Our team also uses Python. Familiarity with Docker would be helpful.","required":["PostgreSQL"],"optional":["Docker"],"seed":"Postgres;Python;SQL"}
+{"jd_id":"H10","description":"You will use Figma and design systems. User research is a plus, not a must.","required":["Figma","Design Systems"],"optional":["User Research"],"seed":"Figma;Research;User Research"}
+{"jd_id":"H11","description":"Prioritize candidates who can demonstrate recruiting and interviewing experience. No Excel skills required.","required":["Recruiting","Interviewing"],"optional":[],"seed":"Recruiting;Excel"}
+{"jd_id":"H12","description":"We sell courses on JavaScript. No coding knowledge needed. You must be comfortable with Accounting and GST.","required":["Accounting","GST"],"optional":[],"seed":"JavaScript;GST;Tally"}

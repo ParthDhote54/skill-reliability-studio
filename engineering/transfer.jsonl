@@ -1,0 +1,16 @@
+{"jd_id":"T1","description":"Must-haves: CSS, HTML and React. Previous exposure to Figma is desirable.","required":["CSS","HTML","React"],"optional":["Figma"],"seed":"HTML;ReactJS;Design Systems"}
+{"jd_id":"T2","description":"We use PostgreSQL internally. The successful applicant brings Python and SQL expertise.","required":["Python","SQL"],"optional":[],"seed":"Postgres;SQL"}
+{"jd_id":"T3","description":"You will use Jira and Git throughout the sprint. No experience with Docker is necessary.","required":["Jira","Git"],"optional":[],"seed":"Jira;Docker"}
+{"jd_id":"T4","description":"Mandatory: Written English and customer support. Preferred skills: Zendesk.","required":["Written English","Customer Support"],"optional":["Zendesk"],"seed":"Customer Support;Communication"}
+{"jd_id":"T5","description":"Your duties:\n- Recruiting\n- Interviewing\n- HR operations\nBenefits:\nTraining in Tableau.","required":["Recruiting","Interviewing","HR Operations"],"optional":[],"seed":"Recruiting;Tableau"}
+{"jd_id":"T6","description":"Required: REST API design and Java. JavaScript experience is optional.","required":["REST APIs","Java"],"optional":["JavaScript"],"seed":"API;JavaScript"}
+{"jd_id":"T7","description":"You should be able to use MS Excel or Google Analytics. Email Marketing is required.","required":["Email Marketing"],"optional":["Microsoft Excel","Google Analytics"],"seed":"Excel;Google Analytics;Leadership"}
+{"jd_id":"T8","description":"Prior experience with AWS isn't required. You will write deployment scripts in Python.","required":["Python"],"optional":[],"seed":"AWS;Python"}
+{"jd_id":"T9","description":"We need someone who knows machine learning and PyTorch. Pandas is a plus, not a must.","required":["Machine Learning","PyTorch"],"optional":["Pandas"],"seed":"ML;Pandas;R"}
+{"jd_id":"T10","description":"Must have: Docker and Kubernetes. You will migrate away from Java next year.","required":["Docker","Kubernetes"],"optional":[],"seed":"Docker;Java;Cloud"}
+{"jd_id":"T11","description":"Our designers use Figma. Your focus will be on prototyping and wireframing.","required":["Prototyping","Wireframing"],"optional":[],"seed":"Figma;Prototyping"}
+{"jd_id":"T12","description":"You must be comfortable with SQL. Our clients need help with SAP.","required":["SQL"],"optional":[],"seed":"SQL;SAP"}
+{"jd_id":"T13","description":"Minimum qualifications:\n- AWS\n- PostgreSQL\n- Git","required":["AWS","PostgreSQL","Git"],"optional":[],"seed":"AWS;Postgres;Git"}
+{"jd_id":"T14","description":"Required: C++ and Python. Familiarity with R for statistical work is a bonus.","required":["C++","Python"],"optional":["R"],"seed":"C++;Python;R;C#"}
+{"jd_id":"T15","description":"You will use Canva, WordPress and SEO. Copywriting is preferred.","required":["Canva","WordPress","SEO"],"optional":["Copywriting"],"seed":"Canva;WP;Marketing"}
+{"jd_id":"T16","description":"We offer weekly SQL lessons. Bring a willingness to learn.","required":[],"optional":[],"seed":"SQL;Teamwork"}

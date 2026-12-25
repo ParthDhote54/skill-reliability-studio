@@ -1,0 +1,8 @@
+experiment,descriptions,tp,fp,fn,evaluated_predictions,ground_truth_skills,exact_matches,precision,recall,f1,missed_skill_rate,exact_match_rate,optional_matches,unmapped,resolved,regressions,new_errors,incremental_model_calls,incremental_tokens,incremental_usd,median_batch_ms,p95_batch_ms,peak_python_bytes,repetitions
+baseline,12,13,15,12,28,25,0,0.4642857142857143,0.52,0.49056603773584906,0.48,0.0,6,3,0,0,[],0,0,0,0.3151,0.5138,18072,31
+taxonomy,12,11,9,14,20,25,0,0.55,0.44,0.4888888888888889,0.56,0.0,5,0,6,2,"[[""H6"", ""false_negatives"", ""Microsoft Excel""], [""H9"", ""false_negatives"", ""PostgreSQL""]]",0,0,0,0.5083,1.238,22334,31
+synonyms,12,13,15,12,28,25,0,0.4642857142857143,0.52,0.49056603773584906,0.48,0.0,6,3,0,0,[],0,0,0,0.9284,1.4497,23735,31
+taxonomy_synonyms,12,13,12,12,25,25,0,0.52,0.52,0.52,0.48,0.0,6,0,3,0,[],0,0,0,0.5885,1.0238,23282,31
+evidence,12,10,0,15,10,25,1,1.0,0.4,0.5714285714285714,0.6,0.08333333333333333,6,0,15,3,"[[""H11"", ""false_negatives"", ""Recruiting""], [""H4"", ""false_negatives"", ""Docker""], [""H5"", ""false_negatives"", ""Canva""]]",0,0,0,2.5581,7.0269,23908,31
+recall,12,22,15,3,37,25,0,0.5945945945945946,0.88,0.7096774193548387,0.12,0.0,9,3,9,0,[],0,0,0,2.2037,4.7051,27504,31
+combined,12,19,0,6,19,25,9,1.0,0.76,0.8636363636363636,0.24,0.75,9,0,24,3,"[[""H11"", ""false_negatives"", ""Recruiting""], [""H4"", ""false_negatives"", ""Docker""], [""H5"", ""false_negatives"", ""Canva""]]",0,0,0,3.0447,4.5848,63285,31

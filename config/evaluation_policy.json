@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "synonyms": {
+    "Amazon Web Services": "AWS",
+    "Excel": "Microsoft Excel",
+    "MS Excel": "Microsoft Excel",
+    "financial modeling": "Financial Modelling",
+    "Google Analytics 4": "Google Analytics",
+    "GA4": "Google Analytics",
+    "goods and services tax": "GST",
+    "human resources operations": "HR Operations",
+    "JS": "JavaScript",
+    "K8s": "Kubernetes",
+    "ML": "Machine Learning",
+    "Node": "Node.js",
+    "NodeJS": "Node.js",
+    "Node JS": "Node.js",
+    "Postgres": "PostgreSQL",
+    "PowerBI": "Power BI",
+    "React.js": "React",
+    "ReactJS": "React",
+    "REST API": "REST APIs",
+    "search engine optimization": "SEO",
+    "search engine optimisation": "SEO",
+    "structured query language": "SQL",
+    "TS": "TypeScript",
+    "WP": "WordPress"
+  },
+  "annotation_rules": [
+    "Record one entry per approved skill. Include explicit candidate requirements, tools used in core duties, and activities that unambiguously enact an approved skill, e.g. writing guides and product pages supports Content Writing.",
+    "Treat explicit modality as authoritative for that skill (e.g. nice to have, bonus, plus, not a must are optional). A role title or implied duty does not upgrade an explicit optional mention. Escalate contradictory explicit instructions.",
+    "Mark each acceptable member of a clearly expressed either/or set optional, with the same alternative_group ID and a note. Escalate unclear scope, polarity, or whether alternatives are equivalent.",
+    "Exclude merely adjacent skills, negated skills, titles without corroboration, generic duties, and company or team context. Do not assume a framework implies a language or that one product implies another skill.",
+    "Choose an exact, contiguous quote with enough context to support both the skill and its modality. Use only approved skills or configured equivalents. Escalate remaining uncertainty rather than guessing."
+  ]
+}

@@ -1,0 +1,20 @@
+{"jd_id":"S1","description":"Our company uses Java. Requirements:\n- SQL and Python\n- Excel\nPreferred: Tableau.","required":["SQL","Python","Microsoft Excel"],"optional":["Tableau"],"seed":"Java;SQL;Excel;Communication"}
+{"jd_id":"S2","description":"You must know PostgreSQL and Node.js. Docker is optional. No Java required.","required":["PostgreSQL","Node.js"],"optional":["Docker"],"seed":"Postgres;Node;Java"}
+{"jd_id":"S3","description":"Must have: HTML/CSS, JS and React.js. TypeScript is a bonus.","required":["HTML","CSS","JavaScript","React"],"optional":["TypeScript"],"seed":"HTML;JS;React;Java"}
+{"jd_id":"S4","description":"Required: C++ and Git. C# is not required.","required":["C++","Git"],"optional":[],"seed":"C;C++;C#"}
+{"jd_id":"S5","description":"We require proficiency in Python or R. SQL is mandatory.","required":["SQL"],"optional":["Python","R"],"seed":"Python;SQL;Statistics"}
+{"jd_id":"S6","description":"Your duties include drafting blog posts and landing pages. Familiarity with WordPress is preferred.","required":["Content Writing"],"optional":["WordPress"],"seed":"Copy Editing;WP"}
+{"jd_id":"S7","description":"Our analysts use Power BI. You will use Looker and SQL in this role.","required":["Looker","SQL"],"optional":[],"seed":"PowerBI;Looker"}
+{"jd_id":"S8","description":"No previous experience with AWS is needed. Required skills: Docker, K8s.","required":["Docker","Kubernetes"],"optional":[],"seed":"AWS;Docker;K8s;DevOps"}
+{"jd_id":"S9","description":"Essential: MS Excel, financial modeling and accounting. Tally would be a plus.","required":["Microsoft Excel","Financial Modelling","Accounting"],"optional":["Tally"],"seed":"Excel;MS Excel;Tally;SAP"}
+{"jd_id":"S10","description":"We build tools for machine learning teams. Your responsibilities:\n• User research\n• Wireframing and prototyping","required":["User Research","Wireframing","Prototyping"],"optional":[],"seed":"Machine Learning;Research;Wireframing"}
+{"jd_id":"S11","description":"Nice to have: PyTorch. Must have: ML, Python and statistics.","required":["Machine Learning","Python","Statistics"],"optional":["PyTorch"],"seed":"ML;Python;PyTorch;Pandas"}
+{"jd_id":"S12","description":"You will answer tickets in Zendesk and provide customer support in Written English.","required":["Zendesk","Customer Support","Written English"],"optional":[],"seed":"Zendesk;Teamwork"}
+{"jd_id":"S13","description":"Required: Git, Docker and REST APIs. Knowledge of Kubernetes is helpful but not required.","required":["Git","Docker","REST APIs"],"optional":["Kubernetes"],"seed":"Git;API;Kubernetes"}
+{"jd_id":"S14","description":"About us: we sell SAP training. You need SEO and Google Analytics. No copywriting required.","required":["SEO","Google Analytics"],"optional":[],"seed":"SAP;SEO;Copywriting"}
+{"jd_id":"S15","description":"You will maintain PostgreSQL databases. Experience with SQL is preferred.","required":["PostgreSQL"],"optional":["SQL"],"seed":"SQL;Postgres;Database"}
+{"jd_id":"S16","description":"We need someone who knows React, TypeScript and CSS. The team uses TS for timesheets.","required":["React","TypeScript","CSS"],"optional":[],"seed":"TS;CSS;Design Systems"}
+{"jd_id":"S17","description":"Must have: Figma and design systems. User research is optional. Research experience is not needed.","required":["Figma","Design Systems"],"optional":["User Research"],"seed":"Figma;Research;User Research"}
+{"jd_id":"S18","description":"Our platform is built on AWS and Java. No technical experience required. Bring curiosity.","required":[],"optional":[],"seed":"AWS;Java;Teamwork"}
+{"jd_id":"S19","description":"You'll query tables using structured query language, then publish dashboards with Power BI.","required":["SQL","Power BI"],"optional":[],"seed":"SQL;PowerBI;Excel"}
+{"jd_id":"S20","description":"Requirements:\n• Git\n• Python\nOptional:\n• AWS\n• Docker\nBenefits:\nFree Java courses.","required":["Git","Python"],"optional":["AWS","Docker"],"seed":"Git;Docker;Java"}
