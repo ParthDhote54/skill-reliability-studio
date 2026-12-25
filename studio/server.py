@@ -20,6 +20,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import Field
 from starlette.types import ASGIApp, Receive, Scope, Send
@@ -32,6 +33,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "engineering/results"
 DIST = ROOT / "studio/web/dist"
 PUBLIC = os.environ.get("STUDIO_PUBLIC") == "1"
+CORS_ORIGIN = os.environ.get("STUDIO_CORS_ORIGIN", "") if PUBLIC else ""
+if CORS_ORIGIN:
+    cors_url = urlsplit(CORS_ORIGIN)
+    if (
+        cors_url.scheme != "https"
+        or not cors_url.hostname
+        or cors_url.username is not None
+        or CORS_ORIGIN != f"https://{cors_url.netloc}"
+    ):
+        raise ValueError("STUDIO_CORS_ORIGIN must be one HTTPS origin without a path")
 DB = Path(os.environ.get("STUDIO_DB", ROOT / "studio/var/reviews.sqlite"))
 PROVIDER = os.environ.get("STUDIO_PROVIDER") if not PUBLIC else None
 MODEL = os.environ.get("STUDIO_MODEL")
@@ -209,9 +220,17 @@ async def headers(request: Request, call_next):
             )
     if request.method not in ("GET", "HEAD", "OPTIONS"):
         origin = request.headers.get("origin")
-        if request.headers.get("sec-fetch-site") == "cross-site" or (
+        public_extraction = (
+            PUBLIC
+            and CORS_ORIGIN
+            and origin == CORS_ORIGIN
+            and request.method == "POST"
+            and request.url.path == "/api/extract"
+        )
+        cross_origin = request.headers.get("sec-fetch-site") == "cross-site" or (
             origin and urlsplit(origin).netloc != request.headers.get("host")
-        ):
+        )
+        if cross_origin and not public_extraction:
             return JSONResponse({"detail": "Cross-origin writes are disabled."}, status_code=403)
     request_id = uuid4().hex
     try:
@@ -234,8 +253,20 @@ async def headers(request: Request, call_next):
     return response
 
 
+if CORS_ORIGIN:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[CORS_ORIGIN],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+        allow_credentials=False,
+    )
+
+
 @app.get("/api/health")
 def health():
+    if PUBLIC:
+        taxonomy()
     return {"status": "ok"}
 
 
@@ -264,6 +295,15 @@ def summary():
 
 @app.get("/api/taxonomy")
 def taxonomy_index():
+    if PUBLIC:
+        return sorted(
+            {
+                name
+                for sample in ("challenge", "transfer", "holdout")
+                for row in rows_for(sample)
+                for name in row["required"] + row["optional"]
+            }
+        )
     return sorted(taxonomy()[0].names.values())
 
 
@@ -668,6 +708,15 @@ def documents():
 
 
 PUBLIC_DOCUMENTS = {
+    "setup": """# Using the public demo
+
+The Playground runs deterministic extraction against the job text you enter and returns supporting
+quotes. Overview and Experiment Lab show previously recorded measurements. Dataset Explorer offers
+synthetic demonstration records. Review edits and provider assistance are disabled in this demo.
+
+The API may take a moment to start after inactivity. If a request times out, use Retry or run the
+extraction again once the service has started.
+""",
     "evaluation": """# Evaluation methodology
 
 Freeze a prediction-blind reference with required and optional taxonomy skills and verbatim evidence.

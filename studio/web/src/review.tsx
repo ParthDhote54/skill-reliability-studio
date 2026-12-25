@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, Flag, LockKeyhole, Plus, Trash2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { api, stageNames, useApi, useSummary } from "./data";
+import { api, apiHref, stageNames, useApi, useSummary } from "./data";
 import type { QueueItem, Review as ReviewData, Skill } from "./data";
 import { Evidence, Heading, Pill, State } from "./ui";
 
@@ -280,7 +280,7 @@ export default function Review() {
         detail="Annotate independently, adjudicate against the frozen reference, and preserve an audit trail."
         actions={
           publicDemo === false && (
-            <a className="btn" href="/api/reviews/export.jsonl">
+            <a className="btn" href={apiHref("/reviews/export.jsonl")}>
               <Download size={16} /> Export decisions
             </a>
           )

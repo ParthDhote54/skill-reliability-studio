@@ -124,17 +124,44 @@ export class ApiError extends Error {
     super(message);
   }
 }
+const apiOrigin =
+  (import.meta.env.VITE_PUBLIC_API_ORIGIN as string | undefined)?.replace(
+    /\/$/,
+    "",
+  ) ?? "";
+
+export function apiHref(path: string) {
+  return apiOrigin + "/api" + path;
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const options = {
-    ...init,
-    headers: { "Content-Type": "application/json", ...init.headers },
-  };
-  const response = await fetch("/api" + path, {
-    ...options,
-    signal: init.signal
-      ? AbortSignal.any([init.signal, AbortSignal.timeout(55000)])
-      : AbortSignal.timeout(55000),
-  });
+  const headers = new Headers(init.headers);
+  if (init.body && !headers.has("Content-Type"))
+    headers.set("Content-Type", "application/json");
+  const timeout = AbortSignal.timeout(apiOrigin ? 90000 : 55000);
+  let response: Response;
+  try {
+    response = await fetch(apiHref(path), {
+      ...init,
+      headers,
+      signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
+    });
+  } catch (error) {
+    if (timeout.aborted && !init.signal?.aborted)
+      throw new ApiError(
+        "The API took too long to respond. It may be starting up. Please retry.",
+        504,
+      );
+    throw error;
+  }
+  const isJson = response.headers
+    .get("Content-Type")
+    ?.includes("application/json");
+  if (apiOrigin && !isJson)
+    throw new ApiError(
+      "The demo API is temporarily unavailable. It may be starting up. Please retry.",
+      503,
+    );
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     throw new ApiError(

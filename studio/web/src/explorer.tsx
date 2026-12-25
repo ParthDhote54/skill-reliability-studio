@@ -1,6 +1,6 @@
 import { useDeferredValue, useState } from "react";
 import { Download, Search } from "lucide-react";
-import { stageNames, useApi, useSummary } from "./data";
+import { apiHref, stageNames, useApi, useSummary } from "./data";
 import type { Job } from "./data";
 import { Dialog, Evidence, Heading, Pill, State, Tags } from "./ui";
 
@@ -37,7 +37,7 @@ export default function Explorer() {
         detail="Compare original predictions with the extractor and inspect the source evidence."
         actions={
           sample && (
-            <a className="btn" href={"/api/records.csv?" + params}>
+            <a className="btn" href={apiHref("/records.csv?" + params)}>
               <Download size={16} /> Export CSV
             </a>
           )

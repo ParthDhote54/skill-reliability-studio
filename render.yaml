@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: skill-reliability-studio
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: pip install -r studio/requirements.txt && python -m studio.prepare_demo
+    startCommand: python -m uvicorn studio.server:app --host 0.0.0.0 --port "$PORT" --timeout-keep-alive 5 --limit-concurrency 20 --no-access-log
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.14.2'
+      - key: STUDIO_PUBLIC
+        value: '1'
+      - key: STUDIO_CORS_ORIGIN
+        sync: false

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useApi } from "./data";
+import { apiHref, useApi } from "./data";
 import type { Document } from "./data";
 import { Flow, Heading, State } from "./ui";
 const endpoints = [
@@ -31,7 +31,7 @@ const endpoints = [
     "/api/reviews/{id}",
     "Private review history and versioned annotation decisions.",
   ],
-  ["GET", "/api/taxonomy", "Canonical skill vocabulary."],
+  ["GET", "/api/taxonomy", "Skill filter options for the current workspace."],
 ];
 export default function Docs() {
   const query = useApi<Document[]>("/documents");
@@ -97,7 +97,7 @@ export default function Docs() {
                 </section>
               ))}
               <p>
-                <a href="/api/openapi.json">OpenAPI contract</a>
+                <a href={apiHref("/openapi.json")}>OpenAPI contract</a>
               </p>
             </>
           ) : (
