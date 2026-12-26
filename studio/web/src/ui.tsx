@@ -45,16 +45,18 @@ export function State({
   retry,
   empty,
   loading,
+  loadingText = "Loading workspace…",
 }: {
   error?: Error | null;
   retry?: () => unknown;
   empty?: string;
   loading?: boolean;
+  loadingText?: string;
 }) {
   if (loading)
     return (
       <div className="state skeleton" role="status">
-        Loading workspace…
+        {loadingText}
       </div>
     );
   return (

@@ -1,0 +1,4 @@
+/api/summary /api/summary.json 200
+/api/errors /api/errors.json 200
+/api/taxonomy /api/taxonomy.json 200
+/api/documents /api/documents.json 200

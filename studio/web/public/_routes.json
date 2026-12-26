@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": ["/api/*"],
+  "exclude": [
+    "/api/summary",
+    "/api/summary.json",
+    "/api/errors",
+    "/api/errors.json",
+    "/api/taxonomy",
+    "/api/taxonomy.json",
+    "/api/documents",
+    "/api/documents.json"
+  ]
+}

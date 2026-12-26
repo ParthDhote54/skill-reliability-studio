@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Play, RotateCcw, ScanLine, Timer, X } from "lucide-react";
-import { api, captureRun, useSummary } from "./data";
+import { api, captureRun, hostedApi, useSummary } from "./data";
 import type { Extraction, LiveSkill } from "./data";
 import { Evidence, Heading, Pill, State } from "./ui";
 
@@ -60,6 +60,7 @@ export default function Playground() {
     setResult(null);
     setFocused(null);
     try {
+      if (hostedApi) await api("/health", { signal: controller.signal });
       const data = await api<Extraction>("/extract", {
         method: "POST",
         signal: controller.signal,
@@ -255,7 +256,12 @@ export default function Playground() {
             )}
           </div>
           {busy ? (
-            <State loading />
+            <State
+              loading
+              loadingText={
+                hostedApi ? "Connecting to the live extractor…" : undefined
+              }
+            />
           ) : error ? (
             <State error={error} retry={run} />
           ) : !result ? (

@@ -714,8 +714,8 @@ The Playground runs deterministic extraction against the job text you enter and 
 quotes. Overview and Experiment Lab show previously recorded measurements. Dataset Explorer offers
 synthetic demonstration records. Review edits and provider assistance are disabled in this demo.
 
-The API may take a moment to start after inactivity. If a request times out, use Retry or run the
-extraction again once the service has started.
+Recorded metrics load independently of the live extractor. The extractor and dataset requests may
+take a moment after inactivity. If a request times out, use Retry once the service has started.
 """,
     "evaluation": """# Evaluation methodology
 
@@ -742,9 +742,17 @@ adjudicator's rationale. A flagged decision needs further review. Export only co
 
 @app.get("/{path:path}", include_in_schema=False)
 def client(path: str):
+    index = DIST / "index.html"
+    if PUBLIC and not path and not index.is_file():
+        return {
+            **health(),
+            "service": app.title,
+            "health": "/api/health",
+            "demo": "https://skill-reliability-studio.pages.dev/",
+        }
     asset = (DIST / path).resolve()
     if asset.is_relative_to(DIST) and asset.is_file():
         return FileResponse(asset)
-    if path.startswith(("api/", "assets/")) or not (DIST / "index.html").exists():
+    if path.startswith(("api/", "assets/")) or not index.is_file():
         raise HTTPException(404, "Resource not found.")
-    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})

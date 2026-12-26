@@ -2,6 +2,12 @@
 
 Build and start the demo from the repository root using the [setup commands](../README.md#run-it-locally). With `STUDIO_PUBLIC=1` the server allows synthetic records and aggregate comparisons, and disables the original record endpoints, review writes, and provider calls. Bind the demo to loopback for local use.
 
+## Cloudflare Pages and Render
+
+Set `VITE_PUBLIC_DEMO=1` and run `npm --prefix studio/web run build`. With `STUDIO_PUBLIC=1`, run `python -m studio.build_pages_data studio/web/dist` from the repository root. This adds the recorded dashboard responses to the static release. Run `wrangler pages deploy dist --project-name skill-reliability-studio --branch main` from `studio/web` so Wrangler also bundles the API gateway in `functions/`.
+
+The Pages build serves recorded metrics directly and forwards public live requests to Render over HTTPS. The Playground checks that Render is ready before sending an extraction. Render Free spins down when idle, so the first live extraction or dataset request can take longer. The dashboard loads independently of that wait.
+
 ## Optional private workspace
 
 Use a separate trusted local workspace with the authorized official inputs, frozen reference, and corresponding private evaluation artifacts. The unchanged API expects the original artifacts under `data/`, `annotations/`, `results/`, and `engineering/results/`. The private browser test runner starts its own loopback server and isolated database.

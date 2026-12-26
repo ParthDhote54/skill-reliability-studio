@@ -124,12 +124,14 @@ export class ApiError extends Error {
     super(message);
   }
 }
-const apiOrigin =
-  (import.meta.env.VITE_PUBLIC_API_ORIGIN as string | undefined)?.replace(
-    /\/$/,
-    "",
-  ) ?? "";
-export const hostedApi = Boolean(apiOrigin);
+const pagesDemo = import.meta.env.VITE_PUBLIC_DEMO === "1";
+const apiOrigin = pagesDemo
+  ? ""
+  : ((import.meta.env.VITE_PUBLIC_API_ORIGIN as string | undefined)?.replace(
+      /\/$/,
+      "",
+    ) ?? "");
+export const hostedApi = pagesDemo || Boolean(apiOrigin);
 
 export function apiHref(path: string) {
   return apiOrigin + "/api" + path;
