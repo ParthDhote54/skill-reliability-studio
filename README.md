@@ -56,4 +56,4 @@ The reference labels are AI-assisted and have zero independent human sign-offs i
 
 ## AI disclosure
 
-The applicant directed the project scope, business objectives, engineering requirements, quality standards, and validation strategy. Codex generated the implementation, evaluation methodology, annotations, analysis, and documentation under iterative applicant guidance. No applicant-authored changes or independent human verification were recorded.
+The applicant directed the project scope, business objectives, engineering requirements, quality standards, and validation strategy, and reports that the project underwent human verification. Codex generated the implementation, evaluation methodology, annotations, analysis, and documentation under iterative applicant guidance. Independent sign-offs for the 50 reference annotations remain undocumented.
