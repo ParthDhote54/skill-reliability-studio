@@ -36,7 +36,7 @@ import "@fontsource-variable/geist-mono";
 import "./style.css";
 import { Brand, Dialog, State } from "./ui";
 import { Landing, Overview } from "./overview";
-import { ApiError, useSummary } from "./data";
+import { ApiError, hostedApi, useSummary } from "./data";
 
 const Playground = lazy(() => import("./playground"));
 const Explorer = lazy(() => import("./explorer"));
@@ -144,7 +144,9 @@ function Shell() {
           <div>
             <b>Evaluation workspace</b>
             <small>
-              {summary.data?.public ? "Public demo" : "Local workspace"}
+              {(summary.data?.public ?? hostedApi)
+                ? "Public demo"
+                : "Local workspace"}
             </small>
           </div>
         </div>

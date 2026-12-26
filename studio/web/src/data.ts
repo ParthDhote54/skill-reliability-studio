@@ -129,38 +129,21 @@ const apiOrigin =
     /\/$/,
     "",
   ) ?? "";
+export const hostedApi = Boolean(apiOrigin);
 
 export function apiHref(path: string) {
   return apiOrigin + "/api" + path;
 }
 
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const headers = new Headers(init.headers);
-  if (init.body && !headers.has("Content-Type"))
-    headers.set("Content-Type", "application/json");
-  const timeout = AbortSignal.timeout(apiOrigin ? 90000 : 55000);
-  let response: Response;
-  try {
-    response = await fetch(apiHref(path), {
-      ...init,
-      headers,
-      signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
-    });
-  } catch (error) {
-    if (timeout.aborted && !init.signal?.aborted)
-      throw new ApiError(
-        "The API took too long to respond. It may be starting up. Please retry.",
-        504,
-      );
-    throw error;
-  }
+async function requestJson<T>(path: string, init: RequestInit): Promise<T> {
+  const response = await fetch(apiHref(path), init);
   const isJson = response.headers
     .get("Content-Type")
     ?.includes("application/json");
-  if (apiOrigin && !isJson)
+  if (hostedApi && !isJson)
     throw new ApiError(
       "The demo API is temporarily unavailable. It may be starting up. Please retry.",
-      503,
+      response.ok ? 503 : response.status,
     );
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -175,11 +158,74 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   return response.json() as Promise<T>;
 }
+
+function waitForRetry(delay: number, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    signal.throwIfAborted();
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, delay);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  if (!headers.has("Accept")) headers.set("Accept", "application/json");
+  if (init.body && !headers.has("Content-Type"))
+    headers.set("Content-Type", "application/json");
+  const timeout = AbortSignal.timeout(hostedApi ? 90000 : 55000);
+  const signal = init.signal
+    ? AbortSignal.any([init.signal, timeout])
+    : timeout;
+  const retryRead = hostedApi && (init.method ?? "GET").toUpperCase() === "GET";
+
+  try {
+    // Render's edge can reject a browser request before the application wakes.
+    // Use one timeout for the complete retry budget and keep writes single-shot.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await requestJson<T>(path, { ...init, headers, signal });
+      } catch (error) {
+        signal.throwIfAborted();
+        const failure =
+          hostedApi && error instanceof TypeError
+            ? new ApiError(
+                "Could not reach the demo API. It may be starting up. Please retry.",
+                503,
+              )
+            : error;
+        if (
+          !retryRead ||
+          attempt >= 6 ||
+          !(failure instanceof ApiError) ||
+          ![502, 503, 504].includes(failure.status)
+        )
+          throw failure;
+      }
+      await waitForRetry(Math.min(2000 * 2 ** attempt, 16000), signal);
+    }
+  } catch (error) {
+    if (timeout.aborted && !init.signal?.aborted)
+      throw new ApiError(
+        "The API took too long to respond. It may be starting up. Please retry.",
+        504,
+      );
+    throw error;
+  }
+}
+
 export function useApi<T>(path: string, enabled = true) {
   return useQuery({
     queryKey: [path],
     queryFn: ({ signal }) => api<T>(path, { signal }),
     enabled,
+    ...(hostedApi ? { retry: false } : {}),
   });
 }
 export function useSummary() {
