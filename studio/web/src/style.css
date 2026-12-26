@@ -3,8 +3,20 @@
   color: #202330;
   background: #f7f7fa;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: var(--line-body);
   font-synthesis: none;
+  --type-caption: 12px;
+  --type-meta: 13px;
+  --type-compact: 14px;
+  --type-body: 15px;
+  --type-reading: 16px;
+  --type-lead: 17px;
+  --weight-body: 425;
+  --weight-label: 500;
+  --weight-emphasis: 600;
+  --line-compact: 1.4;
+  --line-body: 1.55;
+  --line-reading: 1.6;
   --bg: #f7f7fa;
   --surface: #fff;
   --text: #202330;
@@ -60,6 +72,8 @@
 body {
   margin: 0;
   min-width: 320px;
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
 }
 button,
 input,
@@ -110,6 +124,9 @@ h3 {
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
+h1 {
+  font-size: 28px;
+}
 h2 {
   font-size: 18px;
 }
@@ -117,7 +134,7 @@ h3 {
   font-size: 15px;
 }
 small {
-  font-size: 12px;
+  font-size: var(--type-caption);
 }
 .muted,
 small {
@@ -153,21 +170,19 @@ select {
   padding: 9px 10px;
   min-width: 0;
   width: 100%;
+  font-size: var(--type-reading);
+  font-weight: var(--weight-body);
+  line-height: var(--line-compact);
 }
 textarea {
   resize: vertical;
-  line-height: 1.65;
+  line-height: var(--line-reading);
 }
 label {
   display: grid;
   gap: 5px;
-  font-size: 13px;
-  font-weight: 560;
-}
-label input,
-label select,
-label textarea {
-  font-weight: 400;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-label);
 }
 .btn,
 .icon-btn {
@@ -181,7 +196,9 @@ label textarea {
   color: var(--text);
   border-radius: 7px;
   padding: 7px 11px;
-  font-weight: 550;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-label);
+  line-height: var(--line-compact);
   white-space: nowrap;
 }
 .icon-btn {
@@ -213,7 +230,7 @@ label textarea {
   padding: 0;
   border: 0;
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--weight-emphasis);
   text-align: left;
 }
 .text-link:hover {
@@ -250,7 +267,7 @@ label textarea {
 .topbar,
 .sidebar,
 .landing-nav {
-  font-size: 13px;
+  font-size: var(--type-compact);
 }
 .shell {
   min-height: 100vh;
@@ -285,17 +302,16 @@ label textarea {
   background: #ffffff0a;
   border: 1px solid #ffffff15;
   border-radius: 8px;
-  white-space: nowrap;
 }
 .workspace b {
   display: block;
   color: #e8e6f5;
-  font-size: 12px;
-  line-height: 1.3;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-emphasis);
+  line-height: var(--line-compact);
 }
 .workspace small {
   color: #b8bdd1;
-  font-size: 11px;
 }
 .workspace-symbol {
   display: grid;
@@ -314,8 +330,8 @@ label textarea {
 .nav-label {
   display: block;
   margin: 11px 7px 6px;
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: var(--type-caption);
+  letter-spacing: 0.09em;
   font-weight: 700;
   color: #a6abc1;
 }
@@ -327,7 +343,8 @@ label textarea {
   padding: 8px 9px;
   color: inherit;
   border-radius: 6px;
-  white-space: nowrap;
+  font-weight: var(--weight-label);
+  line-height: var(--line-compact);
   min-height: 38px;
 }
 .sidebar nav a:hover,
@@ -415,8 +432,9 @@ label textarea {
   background: var(--subtle);
   color: var(--muted);
   border: 1px solid var(--border);
-  padding: 5px 55px 5px 10px;
+  padding: 5px 62px 5px 10px;
   border-radius: 7px;
+  font-weight: var(--weight-label);
 }
 .search-button:hover {
   color: var(--accent);
@@ -426,7 +444,7 @@ kbd {
   padding: 1px 4px;
   border: 1px solid var(--border);
   border-radius: 4px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   background: var(--surface);
 }
 .mobile-menu,
@@ -491,7 +509,7 @@ kbd {
 .section-head p {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-compact);
 }
 .section-head > svg {
   color: var(--muted);
@@ -507,6 +525,9 @@ kbd {
 .work-grid {
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: start;
+}
+.work-grid .section-head {
+  flex-wrap: wrap;
 }
 .review-grid {
   grid-template-columns: minmax(220px, 29%) minmax(0, 1fr);
@@ -547,14 +568,18 @@ kbd {
 .banner-content p,
 .banner-stats small {
   color: #c6c6e0;
-  font-size: 12px;
+}
+.banner-content p,
+.hero p,
+.capabilities p {
+  text-wrap: pretty;
 }
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
-  letter-spacing: 0.13em;
+  font-size: var(--type-caption);
+  letter-spacing: 0.1em;
   font-weight: 700;
   color: var(--accent);
 }
@@ -591,8 +616,8 @@ kbd {
 }
 .banner-stats span {
   color: #d7d3ed;
-  font-size: 9px;
-  font-weight: 720;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-emphasis);
   letter-spacing: 0.055em;
 }
 .banner-stats strong {
@@ -626,7 +651,8 @@ kbd {
   min-width: 0;
   padding: 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-label);
 }
 .metrics-grid .metric + .metric {
   border-left: 1px solid var(--border);
@@ -639,7 +665,7 @@ kbd {
   line-height: 1.15;
 }
 .metric small {
-  font-size: 11px;
+  font-weight: var(--weight-body);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -657,8 +683,9 @@ kbd {
   border-radius: 5px;
   min-height: 22px;
   padding: 1px 7px;
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-label);
+  line-height: var(--line-compact);
   vertical-align: middle;
   text-transform: none;
 }
@@ -687,9 +714,11 @@ kbd {
   align-items: baseline;
   gap: 9px;
   margin-bottom: 4px;
+  flex-wrap: wrap;
 }
 .bar-case strong {
-  font-size: 12px;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-emphasis);
 }
 .bar-case b {
   margin-left: auto;
@@ -748,6 +777,7 @@ kbd {
 .legend b {
   margin-left: auto;
   font-family: "Geist Mono Variable", monospace;
+  font-size: 14px;
 }
 .legend.compact {
   display: flex;
@@ -787,13 +817,14 @@ kbd {
 .counter {
   text-align: right;
   font:
-    11px "Geist Mono Variable",
+    var(--type-caption) "Geist Mono Variable",
     monospace;
   color: var(--muted);
   margin: 4px 0 13px;
 }
 .form-actions {
   margin-top: 15px;
+  flex-wrap: wrap;
 }
 .empty-feature,
 .state {
@@ -837,7 +868,8 @@ kbd {
   border-radius: 7px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 1.65;
+  font-size: var(--type-reading);
+  line-height: var(--line-reading);
   margin: 7px 0 13px;
 }
 mark {
@@ -847,7 +879,7 @@ mark {
   padding: 1px 0;
 }
 .usage {
-  font-size: 12px;
+  font-size: var(--type-meta);
   margin-bottom: 12px;
 }
 .result-group {
@@ -862,7 +894,7 @@ mark {
   margin-left: 4px;
 }
 .result-group p {
-  font-size: 12px;
+  font-size: var(--type-compact);
 }
 .skill-row,
 .finding {
@@ -880,8 +912,12 @@ mark {
 }
 .skill-row .mono,
 .finding span {
-  font-size: 11px;
+  font-size: var(--type-compact);
   color: var(--muted);
+}
+.skill-row strong,
+.finding strong {
+  font-weight: var(--weight-emphasis);
 }
 .skill-row:hover,
 .skill-row.chosen {
@@ -902,13 +938,11 @@ mark {
   padding: 13px;
   border-bottom: 1px solid var(--border);
 }
-.filter-bar label {
-  font-size: 11px;
-}
 .filter-bar select {
-  font-size: 13px;
-  max-width: 190px;
   padding: 7px;
+}
+.filter-bar label {
+  max-width: 100%;
 }
 .filter-bar .query-input {
   position: relative;
@@ -923,7 +957,6 @@ mark {
 }
 .query-input input {
   padding: 7px 7px 7px 30px;
-  font-size: 13px;
 }
 .table-scroll {
   overflow: auto;
@@ -932,7 +965,7 @@ mark {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 12px;
+  font-size: var(--type-compact);
   text-align: left;
 }
 th,
@@ -943,12 +976,13 @@ td {
 }
 th {
   background: var(--subtle);
-  font-weight: 620;
+  font-weight: var(--weight-emphasis);
   color: var(--muted);
   white-space: nowrap;
 }
 td small {
   display: block;
+  font-size: var(--type-meta);
   white-space: nowrap;
 }
 td:first-child {
@@ -987,12 +1021,14 @@ td .pill {
   color: var(--muted);
   padding: 7px 9px;
   text-align: left;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-label);
 }
 .segments button[aria-pressed="true"],
 .docs-grid nav button[aria-current="page"] {
   background: var(--accent-bg);
   color: var(--accent);
-  font-weight: 650;
+  font-weight: var(--weight-emphasis);
 }
 .heldout-list button,
 .review-queue button {
@@ -1006,6 +1042,7 @@ td .pill {
   width: 100%;
   border: 0;
   border-bottom: 1px solid var(--border);
+  font-weight: var(--weight-label);
 }
 .heldout-list button:hover,
 .review-queue button:hover,
@@ -1060,8 +1097,8 @@ td .pill {
   border-radius: 5px;
 }
 .review-queue button strong span {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-label);
 }
 .review-queue button small {
   display: block;
@@ -1080,9 +1117,6 @@ td .pill {
   margin: 8px 0;
   align-items: end;
 }
-.skill-edit label {
-  font-size: 11px;
-}
 .review-history > div {
   display: flex;
   gap: 8px;
@@ -1093,7 +1127,7 @@ td .pill {
 }
 .review-history p {
   flex-basis: 100%;
-  font-size: 12px;
+  font-size: var(--type-compact);
   overflow-wrap: anywhere;
 }
 .docs-grid nav {
@@ -1102,6 +1136,8 @@ td .pill {
 }
 .prose {
   overflow-wrap: anywhere;
+  font-size: var(--type-reading);
+  line-height: var(--line-reading);
 }
 .prose h1 {
   font-size: 23px;
@@ -1110,12 +1146,21 @@ td .pill {
 .prose h2 {
   margin: 22px 0 9px;
 }
-.prose h3,
-.prose p {
+.prose h3 {
   margin: 8px 0;
+}
+.prose p {
+  margin: 10px 0 14px;
+  max-width: 72ch;
 }
 .prose ul {
   padding-left: 20px;
+}
+.prose li + li {
+  margin-top: 4px;
+}
+.prose strong {
+  font-weight: var(--weight-emphasis);
 }
 .prose a {
   color: var(--accent);
@@ -1126,9 +1171,12 @@ td .pill {
   overflow: auto;
 }
 .prose code {
-  font-size: 12px;
+  font-size: var(--type-compact);
   background: var(--subtle);
   padding: 2px 4px;
+}
+.prose h3 code {
+  font-size: 12px;
 }
 .prose pre {
   overflow: auto;
@@ -1172,6 +1220,7 @@ dialog::backdrop {
   gap: 9px;
   padding: 7px;
   border-radius: 6px;
+  font-weight: var(--weight-label);
 }
 .palette a:hover {
   background: var(--accent-bg);
@@ -1221,6 +1270,7 @@ dialog::backdrop {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  font-size: var(--type-reading);
 }
 .landing-nav {
   min-height: 78px;
@@ -1239,6 +1289,10 @@ dialog::backdrop {
 .landing-nav nav a,
 .landing-footer > a {
   color: var(--muted);
+}
+.landing-nav nav a,
+.landing-footer > a:not(.brand) {
+  font-weight: var(--weight-label);
 }
 .landing-nav nav a:hover,
 .landing-footer > a:hover {
@@ -1266,7 +1320,8 @@ dialog::backdrop {
 .hero p {
   max-width: 460px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--type-lead);
+  line-height: var(--line-reading);
 }
 .hero-actions {
   display: flex;
@@ -1293,13 +1348,13 @@ dialog::backdrop {
   padding: 11px 15px;
   background: #191a2d;
   color: #ece8f8;
-  font-size: 12px;
+  font-size: var(--type-meta);
   border-bottom: 1px solid #ffffff22;
 }
 .preview-top span {
   margin-left: auto;
   color: #c4bfdc;
-  font-size: 11px;
+  font-size: var(--type-caption);
 }
 .preview-body {
   padding: 19px 20px;
@@ -1308,7 +1363,7 @@ dialog::backdrop {
 }
 .preview-heading span {
   color: #cbc1ff;
-  font-size: 10px;
+  font-size: var(--type-caption);
   letter-spacing: 0.1em;
 }
 .preview-heading h2 {
@@ -1412,7 +1467,7 @@ dialog::backdrop {
   margin-left: auto;
 }
 .capabilities p {
-  font-size: 12px;
+  font-size: var(--type-reading);
   color: var(--muted);
   margin-top: 6px;
 }
@@ -1435,7 +1490,7 @@ dialog::backdrop {
 }
 .flow li span {
   font:
-    11px "Geist Mono Variable",
+    var(--type-caption) "Geist Mono Variable",
     monospace;
   color: var(--accent);
 }
@@ -1645,7 +1700,6 @@ dialog::backdrop {
   }
   .landing-nav .btn {
     padding: 5px 7px;
-    font-size: 11px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1655,9 +1709,6 @@ dialog::backdrop {
   }
   .hero h1 {
     font-size: clamp(36px, 9.8vw, 52px);
-  }
-  .hero p {
-    font-size: 14px;
   }
   .proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1694,9 +1745,6 @@ dialog::backdrop {
   .page-title .btn {
     justify-self: start;
   }
-  .page-title p {
-    font-size: 13px;
-  }
   .topbar {
     height: 52px;
     gap: 7px;
@@ -1723,20 +1771,11 @@ dialog::backdrop {
   .banner-stats > div {
     padding: 8px;
   }
-  .banner-stats small {
-    font-size: 10px;
-  }
-  .bar-case small {
-    font-size: 10px;
-  }
   .metric {
     padding: 9px;
   }
   .metric strong {
     font-size: 22px;
-  }
-  .metric small {
-    font-size: 9px;
   }
   .metric-section .section-head {
     display: grid;
@@ -1753,9 +1792,6 @@ dialog::backdrop {
   }
   .skill-edit {
     grid-template-columns: 1fr 1fr;
-  }
-  .filter-bar label select {
-    max-width: 169px;
   }
   .experiment-chart {
     grid-template-columns: 1fr;
